@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Suisse+Int%27l:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#B8935A;
+  --gold-lt:#D4B483;
+  --ink:#0E0E0E;
+  --ink2:#1C1C1C;
+  --paper:#F5F2EC;
+  --paper2:#EDE9E1;
+  --muted:#7A7065;
+  --line:rgba(0,0,0,0.08);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans','Helvetica Neue',sans-serif;
+}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh}
+
+/* HEADER */
+.hdr{background:var(--paper);border-bottom:1px solid var(--line);padding:0 40px;position:sticky;top:0;z-index:100}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:18px 0 14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:36px;height:36px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:16px;height:16px;stroke:var(--gold);fill:none}
+.logo-name{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:.25em;color:var(--ink)}
+.logo-sub{font-size:9px;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-top:1px}
+.hdr-actions{display:flex;align-items:center;gap:16px}
+.hdr-time{font-size:11px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.btn-contact{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);border:1px solid var(--ink);padding:9px 18px;cursor:pointer;background:none;transition:.2s}
+.btn-contact:hover{background:var(--ink);color:var(--paper)}
+
+/* NAV */
+.nav{display:flex;gap:0;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);padding:12px 20px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:.2s;flex-shrink:0}
+.nav-btn:hover{color:var(--ink)}
+.nav-btn.active{color:var(--ink);border-bottom-color:var(--gold)}
+.nav-badge{background:var(--gold);color:#fff;font-size:8px;padding:2px 5px;font-weight:500;margin-left:6px;vertical-align:1px}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:480px;border-bottom:1px solid var(--line)}
+.hero-text{padding:80px 40px 80px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.hero-eyebrow{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero-h1{font-family:var(--serif);font-size:64px;font-weight:300;line-height:1.0;color:var(--ink);margin-bottom:24px;letter-spacing:-.01em}
+.hero-h1 em{font-style:italic;color:var(--gold)}
+.hero-p{font-size:14px;color:var(--muted);line-height:1.8;max-width:360px;margin-bottom:36px;font-weight:300}
+.hero-tags{display:flex;gap:24px;flex-wrap:wrap}
+.hero-tag{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hero-tag::before{content:'';width:4px;height:4px;background:var(--gold);border-radius:50%}
+.hero-visual{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.hero-img{background:var(--paper2);border-left:1px solid var(--line);overflow:hidden;position:relative}
+.hero-img:nth-child(2){border-top:none}
+.hero-img.tall{grid-row:span 2}
+.model-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px;min-height:220px}
+.model-silhouette{width:100%;flex:1;display:flex;align-items:center;justify-content:center}
+.model-silhouette svg{opacity:.12;width:60px;height:auto}
+.model-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center}
+.model-name{font-family:var(--serif);font-size:14px;font-weight:300;color:var(--ink);text-align:center;margin-bottom:4px}
+
+/* QUICK GRID */
+.section{padding:60px 40px}
+.section-hdr{display:flex;align-items:center;gap:20px;margin-bottom:40px}
+.section-label{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.section-line{flex:1;height:1px;background:var(--line)}
+.div-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px}
+.div-card{background:var(--paper2);border:none;cursor:pointer;text-align:left;padding:0;overflow:hidden;transition:.3s;position:relative}
+.div-card:hover .div-img-wrap{transform:scale(1.03)}
+.div-img-wrap{transition:.5s;overflow:hidden}
+.div-img{aspect-ratio:2/3;background:var(--ink2);display:flex;align-items:flex-end;padding:16px;position:relative;overflow:hidden}
+.div-img svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.07}
+.div-img-info{position:relative;z-index:1}
+.div-name{font-family:var(--serif);font-size:15px;font-weight:300;color:#fff;display:block}
+.div-count{font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:3px;display:block}
+.div-card.featured .div-img{background:#1a1510}
+.feat-badge{position:absolute;top:12px;right:12px;background:var(--gold);color:#fff;font-size:8px;letter-spacing:.2em;padding:4px 8px;text-transform:uppercase}
+
+/* FEATURED */
+.feat-hdr{margin:0 40px 32px;border-left:3px solid var(--gold);padding:20px 24px;background:var(--paper2)}
+.feat-hdr-title{font-family:var(--serif);font-size:28px;font-weight:300;color:var(--ink);margin-bottom:6px}
+.feat-hdr-sub{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+.feat-hdr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.feat-count{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 14px}
+
+/* CARDS DE DESTAQUE */
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin:0 40px 16px}
+.dest-card{background:var(--ink2);overflow:hidden;position:relative;cursor:pointer}
+.dest-card-img{aspect-ratio:3/2;background:#262218;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.dest-card-img svg{opacity:.08}
+.dest-card-body{padding:16px 18px 20px}
+.dest-card-title{font-family:var(--serif);font-size:17px;font-weight:300;color:#fff;margin-bottom:6px}
+.dest-card-desc{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6;font-weight:300}
+.dest-card-date{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-lt);margin-top:10px;display:flex;align-items:center;gap:6px}
+.dest-card-date::before{content:'';width:14px;height:1px;background:var(--gold-lt)}
+
+/* MODELO GRID */
+.modelo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2px;margin:0 40px}
+.modelo-card{background:var(--paper2);cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.modelo-card:hover .modelo-photo{transform:scale(1.04)}
+.modelo-card.is-promo::after{content:'DESTAQUE';position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;font-size:7px;letter-spacing:.3em;padding:4px 8px}
+.modelo-photo{aspect-ratio:2/3;background:var(--ink2);display:flex;align-items:center;justify-content:center;transition:.5s;position:relative;overflow:hidden}
+.modelo-photo svg{opacity:.07;width:48px}
+.modelo-info{padding:14px 14px 18px}
+.modelo-nome{font-family:var(--serif);font-size:16px;font-weight:300;color:var(--ink);margin-bottom:3px}
+.modelo-meta{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.modelo-price{font-size:11px;color:var(--gold);margin-top:6px;font-weight:500}
+
+/* CAT SECTION */
+.cat-section{margin-bottom:60px}
+.cat-hdr{padding:0 40px;margin-bottom:24px;display:flex;align-items:flex-end;gap:16px}
+.cat-bar{width:3px;height:40px;background:var(--gold);flex-shrink:0}
+.cat-title{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--ink);line-height:1}
+.cat-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--line);padding:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-logo-name{font-family:var(--serif);font-size:16px;font-weight:300;letter-spacing:.25em;color:var(--ink)}
+.footer-socials{display:flex;gap:20px}
+.footer-social{width:34px;height:34px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;color:var(--muted)}
+.footer-social:hover{border-color:var(--gold);color:var(--gold)}
+.footer-copy{font-size:10px;letter-spacing:.2em;color:var(--muted)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(14,14,14,.85);z-index:200;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--paper);max-width:480px;width:90%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted);line-height:1;z-index:1}
+.modal-photo{aspect-ratio:3/4;background:var(--ink2);display:flex;align-items:center;justify-content:center}
+.modal-photo svg{opacity:.07;width:80px}
+.modal-body{padding:28px}
+.modal-eyebrow{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.modal-name{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--ink);margin-bottom:4px}
+.modal-cat{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.modal-spec{background:var(--paper2);padding:12px}
+.modal-spec-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.modal-spec-val{font-family:var(--serif);font-size:18px;font-weight:300;color:var(--ink)}
+.modal-desc{font-size:13px;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:24px}
+.modal-btn{width:100%;padding:14px;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.3em;text-transform:uppercase;border:none;cursor:pointer;transition:.2s}
+.modal-btn:hover{background:var(--ink2)}
+.modal-price-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.modal-price{font-family:var(--serif);font-size:24px;color:var(--gold)}
+.modal-price-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+@media(max-width:640px){
+  .hdr{padding:0 20px}
+  .hero{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .hero-text{padding:48px 20px}
+  .hero-h1{font-size:44px}
+  .section,.cat-hdr,.modelo-grid,.dest-grid,.feat-hdr,.footer{padding-left:20px;padding-right:20px}
+  .modelo-grid{margin:0 20px}
+  .dest-grid{margin:0 20px}
+  .feat-hdr{margin:0 20px 24px}
+  .cat-hdr{padding:0 20px}
+}
+</style>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16"><polygon points="8,1 10,6 15,6 11,9.5 12.5,15 8,11.5 3.5,15 5,9.5 1,6 6,6"/></svg>
+      </div>
+      <div>
+        <div class="logo-name">STARLUX</div>
+        <div class="logo-sub">Model Agency</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <span class="hdr-time">Seg–Sex · 09h–18h</span>
+      <button class="btn-contact">Contato</button>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <button class="nav-btn active" data-section="destaques" onclick="scrollTo('destaques',this)">
+      Destaques<span class="nav-badge">3</span>
+    </button>
+    <button class="nav-btn" data-section="feminino" onclick="scrollTo('feminino',this)">Feminino</button>
+    <button class="nav-btn" data-section="masculino" onclick="scrollTo('masculino',this)">Masculino</button>
+    <button class="nav-btn" data-section="plus" onclick="scrollTo('plus',this)">Plus Size</button>
+    <button class="nav-btn" data-section="teen" onclick="scrollTo('teen',this)">Teen</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Seleção Exclusiva 2025</p>
+    <h1 class="hero-h1">Where Talent<br>Meets <em>Prestige</em></h1>
+    <p class="hero-p">Representamos talentos excepcionais para moda editorial, comercial e runway — com presença global e padrão de excelência.</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Editorial</span>
+      <span class="hero-tag">Runway</span>
+      <span class="hero-tag">Commercial</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img tall" style="border-right:1px solid var(--line)">
+      <div class="model-placeholder">
+        <div class="model-silhouette">
+          <svg viewBox="0 0 60 100" fill="var(--ink)"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+        </div>
+        <div class="model-name">Valentina M.</div>
+        <div class="model-label">Feminino · Editorial</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-img" style="border-bottom:1px solid var(--line);height:50%">
+        <div class="model-placeholder" style="min-height:unset;height:100%">
+          <div class="model-silhouette" style="flex:1">
+            <svg viewBox="0 0 60 100" fill="var(--ink)"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          </div>
+          <div class="model-name" style="font-size:12px">Rafael S.</div>
+          <div class="model-label">Masculino</div>
+        </div>
+      </div>
+      <div class="hero-img" style="height:50%">
+        <div class="model-placeholder" style="min-height:unset;height:100%">
+          <div class="model-silhouette" style="flex:1">
+            <svg viewBox="0 0 60 100" fill="var(--ink)"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          </div>
+          <div class="model-name" style="font-size:12px">Isabela C.</div>
+          <div class="model-label">Plus Size</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISÕES GRID -->
+<section class="section" style="padding-bottom:0">
+  <div class="section-hdr">
+    <span class="section-label">Divisões</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="div-grid">
+    <div class="div-card featured" onclick="scrollTo('destaques',null)">
+      <div class="div-img-wrap">
+        <div class="div-img featured">
+          <svg viewBox="0 0 60 100" width="60" fill="#fff"><polygon points="30,5 36,20 52,20 39,30 44,46 30,36 16,46 21,30 8,20 24,20"/></svg>
+          <div class="div-img-info">
+            <span class="div-name">Destaques</span>
+            <span class="div-count">3 perfis</span>
+          </div>
+          <span class="feat-badge">NEW</span>
+        </div>
+      </div>
+    </div>
+    <div class="div-card" onclick="scrollTo('feminino',null)">
+      <div class="div-img-wrap">
+        <div class="div-img" style="background:#181512">
+          <svg viewBox="0 0 60 100" width="60" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          <div class="div-img-info">
+            <span class="div-name">Feminino</span>
+            <span class="div-count">4 perfis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="div-card" onclick="scrollTo('masculino',null)">
+      <div class="div-img-wrap">
+        <div class="div-img" style="background:#121518">
+          <svg viewBox="0 0 60 100" width="60" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          <div class="div-img-info">
+            <span class="div-name">Masculino</span>
+            <span class="div-count">3 perfis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="div-card" onclick="scrollTo('plus',null)">
+      <div class="div-img-wrap">
+        <div class="div-img" style="background:#141218">
+          <svg viewBox="0 0 60 100" width="60" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          <div class="div-img-info">
+            <span class="div-name">Plus Size</span>
+            <span class="div-count">2 perfis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="div-card" onclick="scrollTo('teen',null)">
+      <div class="div-img-wrap">
+        <div class="div-img" style="background:#181615">
+          <svg viewBox="0 0 60 100" width="60" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+          <div class="div-img-info">
+            <span class="div-name">Teen</span>
+            <span class="div-count">2 perfis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main style="padding-top:60px">
+
+  <!-- DESTAQUES -->
+  <section id="destaques" style="scroll-margin-top:120px;margin-bottom:60px">
+    <div class="feat-hdr">
+      <div class="feat-hdr-top">
+        <div>
+          <div class="feat-hdr-title">Destaques da Temporada</div>
+          <div class="feat-hdr-sub">Talentos selecionados para campanhas premium</div>
+        </div>
+        <div class="feat-count">3 perfis</div>
+      </div>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card" onclick="openModal('valentina')">
+        <div class="dest-card-img">
+          <svg viewBox="0 0 60 100" width="70" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-title">Valentina Moretti</div>
+          <div class="dest-card-desc">Destaque para campanha Outono/Inverno — editorial de alta moda.</div>
+          <div class="dest-card-date">Out 2025 — Fev 2026</div>
+        </div>
+      </div>
+      <div class="dest-card" onclick="openModal('rafael')">
+        <div class="dest-card-img">
+          <svg viewBox="0 0 60 100" width="70" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-title">Rafael Santana</div>
+          <div class="dest-card-desc">Campanha masculina de lifestyle — disponível imediatamente.</div>
+          <div class="dest-card-date">Nov 2025 — Mar 2026</div>
+        </div>
+      </div>
+      <div class="dest-card" onclick="openModal('isabela')">
+        <div class="dest-card-img">
+          <svg viewBox="0 0 60 100" width="70" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-title">Isabela Campos</div>
+          <div class="dest-card-desc">Plus size em ascensão — editorial e comercial nacional.</div>
+          <div class="dest-card-date">Dez 2025 — Jun 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEMININO -->
+  <section id="feminino" style="scroll-margin-top:120px" class="cat-section">
+    <div class="cat-hdr">
+      <div class="cat-bar"></div>
+      <div>
+        <div class="cat-sub">Divisão</div>
+        <div class="cat-title">Feminino</div>
+      </div>
+    </div>
+    <div class="modelo-grid" id="grid-feminino"></div>
+  </section>
+
+  <!-- MASCULINO -->
+  <section id="masculino" style="scroll-margin-top:120px" class="cat-section">
+    <div class="cat-hdr">
+      <div class="cat-bar"></div>
+      <div>
+        <div class="cat-sub">Divisão</div>
+        <div class="cat-title">Masculino</div>
+      </div>
+    </div>
+    <div class="modelo-grid" id="grid-masculino"></div>
+  </section>
+
+  <!-- PLUS SIZE -->
+  <section id="plus" style="scroll-margin-top:120px" class="cat-section">
+    <div class="cat-hdr">
+      <div class="cat-bar"></div>
+      <div>
+        <div class="cat-sub">Divisão</div>
+        <div class="cat-title">Plus Size</div>
+      </div>
+    </div>
+    <div class="modelo-grid" id="grid-plus"></div>
+  </section>
+
+  <!-- TEEN -->
+  <section id="teen" style="scroll-margin-top:120px" class="cat-section">
+    <div class="cat-hdr">
+      <div class="cat-bar"></div>
+      <div>
+        <div class="cat-sub">Divisão</div>
+        <div class="cat-title">Teen</div>
+      </div>
+    </div>
+    <div class="modelo-grid" id="grid-teen"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" style="gap:24px;flex-wrap:wrap">
+  <div class="footer-brand">
+    <div class="logo-mark" style="width:28px;height:28px">
+      <svg viewBox="0 0 16 16" style="width:12px;height:12px;stroke:var(--gold);fill:none"><polygon points="8,1 10,6 15,6 11,9.5 12.5,15 8,11.5 3.5,15 5,9.5 1,6 6,6"/></svg>
+    </div>
+    <span class="footer-logo-name">STARLUX</span>
+  </div>
+  <div class="footer-socials">
+    <div class="footer-social" title="Instagram">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <div class="footer-social" title="Facebook">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+    </div>
+    <div class="footer-social" title="WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </div>
+  </div>
+  <span class="footer-copy">© 2025 STARLUX. All rights reserved.</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-photo" id="modal-photo">
+      <svg viewBox="0 0 60 100" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+    </div>
+    <div class="modal-body">
+      <div class="modal-eyebrow" id="modal-cat">Feminino · Editorial</div>
+      <div class="modal-name" id="modal-name">Nome</div>
+      <div class="modal-cat" id="modal-sub">Especialidade</div>
+      <div class="modal-specs" id="modal-specs"></div>
+      <div class="modal-price-row">
+        <div>
+          <div class="modal-price-label">Diária a partir de</div>
+          <div class="modal-price" id="modal-price">R$ 2.800</div>
+        </div>
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)" id="modal-avail">Disponível</div>
+      </div>
+      <div class="modal-desc" id="modal-desc">Descrição do modelo.</div>
+      <button class="modal-btn" id="modal-btn" onclick="contactModel()">Solicitar Casting</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MODELOS = {
+  feminino:[
+    {id:'valentina',nome:'Valentina Moretti',cat:'Feminino',sub:'Editorial · Runway',specs:[{l:'Altura',v:'1,78 m'},{l:'Medidas',v:'87/60/90'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Preto'}],preco:'R$ 3.200',desc:'Destaque internacional com passagens por Milão e Paris. Especialista em editoriais de alta moda e desfiles de luxo.',avail:'Alta Demanda',promo:true},
+    {id:'luna',nome:'Luna Ferreira',cat:'Feminino',sub:'Comercial · Digital',specs:[{l:'Altura',v:'1,75 m'},{l:'Medidas',v:'85/62/91'},{l:'Olhos',v:'Verdes'},{l:'Cabelo',v:'Ruivo'}],preco:'R$ 2.400',desc:'Versátil e expressiva, com grande presença digital e forte portfólio comercial nacional e internacional.',avail:'Disponível',promo:false},
+    {id:'aurora',nome:'Aurora Silva',cat:'Feminino',sub:'Editorial · Campanha',specs:[{l:'Altura',v:'1,80 m'},{l:'Medidas',v:'88/60/92'},{l:'Olhos',v:'Azuis'},{l:'Cabelo',v:'Loiro'}],preco:'R$ 2.800',desc:'Rosto limpo e elegante ideal para campanhas de beleza, perfume e moda contemporânea.',avail:'Disponível',promo:false},
+    {id:'camila',nome:'Camila Duarte',cat:'Feminino',sub:'Runway · Couture',specs:[{l:'Altura',v:'1,77 m'},{l:'Medidas',v:'86/61/89'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Castanho'}],preco:'R$ 2.600',desc:'Especializada em couture e prêt-à-porter. Passagens pelo SPFW e Rio Fashion Week.',avail:'Disponível',promo:false},
+  ],
+  masculino:[
+    {id:'rafael',nome:'Rafael Santana',cat:'Masculino',sub:'Lifestyle · Comercial',specs:[{l:'Altura',v:'1,88 m'},{l:'Camiseta',v:'M'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Preto'}],preco:'R$ 2.800',desc:'Presença marcante e natural diante das câmeras. Ideal para campanhas de lifestyle, moda fitness e surf.',avail:'Disponível',promo:true},
+    {id:'gabriel',nome:'Gabriel Nunes',cat:'Masculino',sub:'Editorial · Luxury',specs:[{l:'Altura',v:'1,90 m'},{l:'Camiseta',v:'G'},{l:'Olhos',v:'Verdes'},{l:'Cabelo',v:'Loiro'}],preco:'R$ 3.000',desc:'Rosto angular com grande apelo editorial. Experiência em marcas de luxo masculino e relógios.',avail:'Sob Consulta',promo:false},
+    {id:'lucas',nome:'Lucas Ribeiro',cat:'Masculino',sub:'Comercial · Digital',specs:[{l:'Altura',v:'1,85 m'},{l:'Camiseta',v:'M'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Moreno'}],preco:'R$ 2.200',desc:'Jovem e versátil com forte presença em redes sociais. Ideal para campanhas digitais e moda casual.',avail:'Disponível',promo:false},
+  ],
+  plus:[
+    {id:'isabela',nome:'Isabela Campos',cat:'Plus Size',sub:'Editorial · Comercial',specs:[{l:'Altura',v:'1,74 m'},{l:'Tamanho',v:'46/48'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Cacheado'}],preco:'R$ 2.600',desc:'Referência nacional em moda plus, com editoriais publicados em Vogue Brasil e Marie Claire.',avail:'Alta Demanda',promo:true},
+    {id:'mariana',nome:'Mariana Costa',cat:'Plus Size',sub:'Campanha · Digital',specs:[{l:'Altura',v:'1,71 m'},{l:'Tamanho',v:'48/50'},{l:'Olhos',v:'Pretos'},{l:'Cabelo',v:'Liso'}],preco:'R$ 2.000',desc:'Personalidade vibrante e fotogênica, especializada em moda praia, lingerie e lifestyle inclusivo.',avail:'Disponível',promo:false},
+  ],
+  teen:[
+    {id:'sofia',nome:'Sofia Alves',cat:'Teen',sub:'Editorial · Juvenil',specs:[{l:'Idade',v:'16 anos'},{l:'Altura',v:'1,72 m'},{l:'Olhos',v:'Claros'},{l:'Cabelo',v:'Loiro'}],preco:'R$ 1.600',desc:'Talento jovem em ascensão com presença natural e expressividade única para o segmento teen.',avail:'Disponível',promo:false},
+    {id:'pedro',nome:'Pedro Lemos',cat:'Teen',sub:'Comercial · Juvenil',specs:[{l:'Idade',v:'17 anos'},{l:'Altura',v:'1,80 m'},{l:'Olhos',v:'Castanhos'},{l:'Cabelo',v:'Ondulado'}],preco:'R$ 1.400',desc:'Jovem modelo masculino com presença marcante para campanhas juvenis, esportivas e digitais.',avail:'Disponível',promo:false},
+  ],
+};
+
+let currentModel = null;
+
+function buildGrid(containerId, list){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = list.map(m=>`
+    <div class="modelo-card${m.promo?' is-promo':''}" onclick="openModal('${m.id}')">
+      <div class="modelo-photo">
+        <svg viewBox="0 0 60 100" fill="#fff"><ellipse cx="30" cy="14" rx="10" ry="12"/><path d="M14,40 Q16,28 30,26 Q44,28 46,40 L48,70 L38,70 L36,95 L24,95 L22,70 L12,70 Z"/></svg>
+      </div>
+      <div class="modelo-info">
+        <div class="modelo-nome">${m.nome}</div>
+        <div class="modelo-meta">${m.sub}</div>
+        <div class="modelo-price">${m.preco}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+buildGrid('grid-feminino', MODELOS.feminino);
+buildGrid('grid-masculino', MODELOS.masculino);
+buildGrid('grid-plus', MODELOS.plus);
+buildGrid('grid-teen', MODELOS.teen);
+
+function findModel(id){
+  for(const list of Object.values(MODELOS)){
+    const m = list.find(x=>x.id===id);
+    if(m) return m;
+  }
+}
+
+function openModal(id){
+  const m = findModel(id);
+  if(!m) return;
+  currentModel = m;
+  document.getElementById('modal-cat').textContent = m.cat;
+  document.getElementById('modal-name').textContent = m.nome;
+  document.getElementById('modal-sub').textContent = m.sub;
+  document.getElementById('modal-price').textContent = m.preco;
+  document.getElementById('modal-avail').textContent = m.avail;
+  document.getElementById('modal-desc').textContent = m.desc;
+  document.getElementById('modal-specs').innerHTML = m.specs.map(s=>`
+    <div class="modal-spec">
+      <div class="modal-spec-label">${s.l}</div>
+      <div class="modal-spec-val">${s.v}</div>
+    </div>
+  `).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(e){
+  if(e && e.target!==document.getElementById('modal')) return;
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+  currentModel = null;
+}
+
+function contactModel(){
+  if(currentModel) sendPrompt(`Quero solicitar casting com ${currentModel.nome} (${currentModel.sub})`);
+}
+
+function scrollTo(id, btn){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  if(btn){
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = e.target.id;
+      document.querySelectorAll('.nav-btn').forEach(b=>{
+        b.classList.toggle('active', b.dataset.section===id);
+      });
+    }
+  });
+},{rootMargin:'-20% 0px -60% 0px'});
+
+['destaques','feminino','masculino','plus','teen'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) observer.observe(el);
+});
+</script>
